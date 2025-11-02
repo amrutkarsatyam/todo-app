@@ -1,24 +1,31 @@
-import logo from './logo.svg';
+import TodoForm from './Form.jsx'
+import TodoList from './List.jsx'
 import './App.css';
+import React from 'react'
 
 function App() {
+  const [todos,setTodos]=React.useState([]);
+
+  const add=(val)=>{
+    setTodos((prev)=>[...prev, {task: val, done: false}]);
+  }
+  const del=(deltask)=>{
+    // filter
+    setTodos((prevtodos)=>prevtodos.filter((todo)=>todo.task!==deltask.task))
+  }
+  const mark=(marktask)=>{
+    // ( { ...todos, done: '''' } )
+    setTodos((prevtodos)=>
+      prevtodos.map((todo)=>({...todo, done: (todo.task===marktask.task? !todo.done : todo.done)}))
+    )
+  }
+  console.log(todos)
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <h1>todo-list</h1>
+      <TodoForm add={add}/>
+      <TodoList del={del} mark={mark} todos={todos}/>
+    </>
   );
 }
 
